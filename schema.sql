@@ -7,36 +7,46 @@ CREATE TABLE failures(
 );
 CREATE INDEX component_check ON failures(part,system_id,stage);
 CREATE TABLE prices(
- cohort TEXT NOT NULL CHECK(cohort IN ('ORIGIN PC','Peer')), model TEXT PRIMARY KEY,
+ cohort TEXT NOT NULL CHECK(cohort IN ('ORIGIN PC','VENGEANCE','Peer')), model TEXT PRIMARY KEY,
  gpu TEXT NOT NULL, ssd_tb INTEGER NOT NULL CHECK(ssd_tb>0),
  list_usd REAL CHECK(list_usd>=price_usd), price_usd REAL NOT NULL CHECK(price_usd>0),
  cpu TEXT, ram_gb INTEGER, motherboard TEXT, psu TEXT, color TEXT,
- checked TEXT NOT NULL, source TEXT NOT NULL
+ checked TEXT NOT NULL, source TEXT NOT NULL, sku TEXT UNIQUE
 );
 CREATE TABLE benchmarks(
  publisher TEXT NOT NULL, gpu TEXT NOT NULL, game TEXT NOT NULL,
  resolution TEXT NOT NULL, mode TEXT NOT NULL, avg_fps REAL NOT NULL CHECK(avg_fps>0),
  source TEXT NOT NULL, PRIMARY KEY(publisher,gpu,game,resolution,mode)
 );
--- Keep the original peer median independent of the three ORIGIN quotes.
+-- Exclude both focal brands from every baseline. Retain repeated offers as listings.
 CREATE VIEW peer_medians AS
-WITH pool AS (
- SELECT 'All peers' AS segment, price_usd FROM prices WHERE cohort='Peer' AND gpu='RTX 5070 Ti'
+WITH peers AS (
+ SELECT ssd_tb,price_usd FROM prices WHERE cohort='Peer' AND gpu='RTX 5070 Ti'
+), pool AS (
+ SELECT NULL AS capacity,price_usd FROM peers
  UNION ALL
- SELECT '2 TB peers', price_usd FROM prices WHERE cohort='Peer' AND gpu='RTX 5070 Ti' AND ssd_tb=2
+ SELECT ssd_tb,price_usd FROM peers
 ), ranked AS (
- SELECT *,row_number() OVER(PARTITION BY segment ORDER BY price_usd) AS pos,
- count(*) OVER(PARTITION BY segment) AS n FROM pool
+ SELECT *,row_number() OVER(PARTITION BY capacity ORDER BY price_usd) AS pos,
+ count(*) OVER(PARTITION BY capacity) AS n FROM pool
 )
-SELECT segment,n,avg(price_usd) AS median_usd FROM ranked
-WHERE pos IN ((n+1)/2,(n+2)/2) GROUP BY segment,n;
+SELECT coalesce(capacity || ' TB peers','All peers') AS segment,capacity,n,
+       round(avg(price_usd),2) AS median_usd
+FROM ranked WHERE pos IN ((n+1)/2,(n+2)/2) GROUP BY capacity,n;
+
+-- A model gets one all-peer row and one same-capacity row.
+-- The list rank applies only to explicitly quoted pre-discount prices.
 CREATE VIEW comparison AS
-SELECT model,segment,n,list_usd,price_usd AS offer_usd, list_usd-price_usd AS saving_usd,
- round(median_usd,2) AS peer_median_usd,round(price_usd-median_usd,2) AS gap_usd,
- round(100.0*(price_usd/median_usd-1),2) AS gap_pct,
- rank() OVER(PARTITION BY segment ORDER BY list_usd) AS list_rank,
- rank() OVER(PARTITION BY segment ORDER BY price_usd) AS offer_rank
-FROM prices CROSS JOIN peer_medians WHERE cohort='ORIGIN PC';
+SELECT cohort,model,ssd_tb,segment,n,list_usd,price_usd AS offer_usd,
+ round(list_usd-price_usd,2) AS saving_usd,median_usd AS peer_median_usd,
+ round(price_usd-median_usd,2) AS gap_usd,
+ round(100.0*(price_usd/median_usd-1),3) AS gap_pct,
+ CASE WHEN list_usd IS NOT NULL THEN
+    rank() OVER(PARTITION BY segment,list_usd IS NULL ORDER BY list_usd) END AS list_rank,
+ rank() OVER(PARTITION BY segment ORDER BY price_usd) AS offer_rank,
+ rank() OVER(PARTITION BY segment,cohort ORDER BY price_usd) AS brand_rank
+FROM prices JOIN peer_medians ON capacity IS NULL OR capacity=ssd_tb
+WHERE cohort IN ('ORIGIN PC','VENGEANCE') AND gpu='RTX 5070 Ti';
 -- Join only within one publisher, game, resolution and rendering mode.
 CREATE VIEW gpu_pairs AS
 SELECT a.publisher,a.game,a.resolution,a.mode,a.avg_fps AS rx6800xt_fps,

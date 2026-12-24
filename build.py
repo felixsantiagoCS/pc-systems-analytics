@@ -45,7 +45,7 @@ def populate(db):
 
 def export(db, folder):
     folder.mkdir(exist_ok=True)
-    for view, order in {"comparison": "segment,offer_rank", "gpu_pairs": "gain_pct DESC",
+    for view, order in {"comparison": "segment,offer_rank,model", "gpu_pairs": "gain_pct DESC",
                         "components": "rmas DESC,events DESC", "weekly": "week_no,part",
                         "cooler_check": "period", "systems": "id", "failures": "id"}.items():
         cursor = db.execute(f"SELECT * FROM {view} ORDER BY {order}")

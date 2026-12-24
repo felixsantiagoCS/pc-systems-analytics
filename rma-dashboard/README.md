@@ -54,6 +54,6 @@ python -m unittest -v
 
 [Simulation code](../build.py) · [System records](../reports/systems.csv) · [Incident records](../reports/failures.csv) · [Component totals](../reports/components.csv) · [Cooler check](../reports/cooler_check.csv)
 
-[Portfolio and methodology](../README.md) · [ORIGIN PC pricing and benchmarks](../origin-pc/README.md)
+[Portfolio and methodology](../README.md) · [ORIGIN PC and VENGEANCE pricing and benchmarks](../origin-pc/README.md)
 
 AI-assisted portfolio exercise. All system and incident records are synthetic.
