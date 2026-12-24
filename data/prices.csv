@@ -1,0 +1,14 @@
+cohort,model,gpu,ssd_tb,list_usd,price_usd,cpu,ram_gb,motherboard,psu,color,checked,source
+ORIGIN PC,CHRONOS,RTX 5070 Ti,2,4170,3711,Ryzen 7 9800X3D,32,MSI PRO B850M-P WiFi 7,CORSAIR SF Series 1000 W,Glacier White,2026-12-24,https://www.originpc.com/configurator/dynamic/chronos-better/
+ORIGIN PC,NEURON,RTX 5070 Ti,2,4155,3740,Ryzen 7 9800X3D,32,MSI PRO B850-P WiFi7,CORSAIR RM850e 850 W,Black,2026-12-24,https://www.originpc.com/configurator/neuron/
+ORIGIN PC,MILLENNIUM,RTX 5070 Ti,2,4437,3949,Ryzen 7 9800X3D,32,MSI PRO X870E-P WiFi,CORSAIR RM850e 850 W,Black,2026-12-24,https://www.originpc.com/configurator/millennium/
+Peer,MSI Aegis ZS2,RTX 5070 Ti,2,,2599.0,,,,,,2026-12-23,https://datacenterdisk.com/rtx-5070-ti-gaming-pc
+Peer,STORMCRAFT Phantom,RTX 5070 Ti,1,,2799.99,Ryzen 7 7800X3D,32,,,,2026-12-23,https://datacenterdisk.com/rtx-5070-ti-gaming-pc
+Peer,STORMCRAFT Gaming PC,RTX 5070 Ti,1,,2899.99,,,,,,2026-12-23,https://datacenterdisk.com/rtx-5070-ti-gaming-pc
+Peer,Alienware Aurora ACT1250,RTX 5070 Ti,2,,2999.0,Core Ultra 7 265F,,,,,2026-12-23,https://datacenterdisk.com/rtx-5070-ti-gaming-pc
+Peer,Skytech 1TB,RTX 5070 Ti,1,,3099.99,,,,,,2026-12-23,https://datacenterdisk.com/rtx-5070-ti-gaming-pc
+Peer,CyberPowerPC,RTX 5070 Ti,2,,3139.99,,,,,,2026-12-23,https://datacenterdisk.com/rtx-5070-ti-gaming-pc
+Peer,MSI Aegis R2 AI,RTX 5070 Ti,2,,3249.0,,,,,,2026-12-23,https://datacenterdisk.com/rtx-5070-ti-gaming-pc
+Peer,Skytech 2TB (listing A),RTX 5070 Ti,2,,3299.99,,,,,,2026-12-23,https://datacenterdisk.com/rtx-5070-ti-gaming-pc
+Peer,Skytech 2TB (listing B),RTX 5070 Ti,2,,3299.99,,,,,,2026-12-23,https://datacenterdisk.com/rtx-5070-ti-gaming-pc
+Peer,Skytech 2TB (listing C),RTX 5070 Ti,2,,3699.99,,,,,,2026-12-23,https://datacenterdisk.com/rtx-5070-ti-gaming-pc

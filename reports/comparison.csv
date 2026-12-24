@@ -1,0 +1,7 @@
+model,segment,n,list_usd,offer_usd,saving_usd,peer_median_usd,gap_usd,gap_pct,list_rank,offer_rank
+CHRONOS,2 TB peers,7,4170.0,3711.0,459.0,3249.0,462.0,14.22,2,1
+NEURON,2 TB peers,7,4155.0,3740.0,415.0,3249.0,491.0,15.11,1,2
+MILLENNIUM,2 TB peers,7,4437.0,3949.0,488.0,3249.0,700.0,21.55,3,3
+CHRONOS,All peers,10,4170.0,3711.0,459.0,3119.99,591.01,18.94,2,1
+NEURON,All peers,10,4155.0,3740.0,415.0,3119.99,620.01,19.87,1,2
+MILLENNIUM,All peers,10,4437.0,3949.0,488.0,3119.99,829.01,26.57,3,3

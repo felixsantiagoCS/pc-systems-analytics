@@ -1,0 +1,67 @@
+id,system_id,part,stage
+1,2,Motherboard,Factory test
+2,4,GPU,RMA
+3,17,SSD,RMA
+4,21,RAM,Factory test
+5,45,RAM,RMA
+6,48,Motherboard,RMA
+7,49,Motherboard,Factory test
+8,61,RAM,RMA
+9,65,SSD,Factory test
+10,70,PSU,RMA
+11,79,Motherboard,Factory test
+12,85,Motherboard,Factory test
+13,87,GPU,Factory test
+14,97,GPU,RMA
+15,98,SSD,RMA
+16,112,Motherboard,Factory test
+17,145,SSD,RMA
+18,157,Motherboard,Factory test
+19,159,GPU,RMA
+20,168,Cooler,RMA
+21,170,GPU,RMA
+22,185,GPU,RMA
+23,186,RAM,RMA
+24,187,GPU,RMA
+25,191,PSU,Factory test
+26,192,Motherboard,RMA
+27,194,RAM,RMA
+28,228,SSD,Factory test
+29,231,GPU,Factory test
+30,247,GPU,Factory test
+31,264,GPU,Factory test
+32,272,GPU,RMA
+33,272,Cooler,Factory test
+34,285,RAM,Factory test
+35,296,Motherboard,Factory test
+36,301,RAM,Factory test
+37,307,SSD,Factory test
+38,312,Cooler,Factory test
+39,317,Cooler,Factory test
+40,321,SSD,Factory test
+41,324,GPU,Factory test
+42,324,Cooler,RMA
+43,346,GPU,Factory test
+44,347,RAM,Factory test
+45,347,SSD,Factory test
+46,347,Cooler,RMA
+47,352,RAM,Factory test
+48,360,GPU,Factory test
+49,363,RAM,Factory test
+50,364,Motherboard,Factory test
+51,381,GPU,Factory test
+52,396,Cooler,Factory test
+53,411,PSU,RMA
+54,416,GPU,RMA
+55,419,RAM,Factory test
+56,419,Cooler,Factory test
+57,422,Cooler,Factory test
+58,431,GPU,Factory test
+59,447,RAM,Factory test
+60,449,RAM,Factory test
+61,450,RAM,Factory test
+62,461,PSU,RMA
+63,475,Motherboard,RMA
+64,477,Cooler,RMA
+65,479,GPU,Factory test
+66,488,Motherboard,Factory test
